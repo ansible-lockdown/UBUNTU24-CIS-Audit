@@ -6,6 +6,7 @@
 
 - syver 0.20.0 minimum
 - 1.1.2.x: fstab option patterns anchored to active lines
+- 1.1.2.1.2 - 1.1.2.1.4: skipped with a reason when /tmp is not mounted
 - 1.3.1.2: apparmor=0 absent only
 - 1.7.6: XDMCP check scoped to the xdmcp block
 - 5.4.3.1: commented nologin line ignored

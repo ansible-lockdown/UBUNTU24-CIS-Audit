@@ -5,6 +5,8 @@
 mount:
   tmp_nodev_options:
     title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition
+    skip: {{ not .Discovered.tmp_mounted }}
+    skip-reason: /tmp is not a separate partition or tmpfs
     mountpoint: /tmp
     exists: true
     opts:
@@ -22,6 +24,8 @@ file:
   {{ if not .Vars.ubtu24cis_tmp_svc }}
   tmp_nodev_fstab_options:
      title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition
+     skip: {{ not .Discovered.tmp_mounted }}
+     skip-reason: /tmp is not a separate partition or tmpfs
      exists: true
      path: /etc/fstab
      contents:
@@ -38,6 +42,8 @@ file:
   {{ else }}
   tmp_nodev_tmp_mount_options:
      title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition
+     skip: {{ not .Discovered.tmp_mounted }}
+     skip-reason: /tmp is not a separate partition or tmpfs
      exists: true
      path: /etc/systemd/system/tmp.mount
      contents:
