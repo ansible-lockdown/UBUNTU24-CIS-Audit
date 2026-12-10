@@ -2,6 +2,23 @@
 
 ## CIS Benchmark 2.0.0
 
+## December 2026 - QA fixes
+
+- syver 0.20.0 minimum
+- 1.1.2.x: fstab option patterns anchored to active lines
+- 1.3.1.2: apparmor=0 absent only
+- 1.7.6: XDMCP check scoped to the xdmcp block
+- 5.4.3.1: commented nologin line ignored
+- 6.2.1.3, 6.2.1.4: every grub.cfg entry checked, backlog limit at least 8192
+- 6.2.1.3, 6.2.1.4: default grub patterns anchored to GRUB_CMDLINE_LINUX
+- 6.2.3.x: rules-file patterns anchored with grep -h
+- 6.2.3.x: auid reads min_int_uid
+- 7.2.9: interactive users from valid shells
+- 7.2.10: dot files checked in every interactive home, skipped with a reason unless disruption_high
+- 7.2.9, 7.2.10: shared and nested home directories checked once
+- vars/CIS.yml: min_int_uid
+- .gitignore: secret and QA artifact patterns
+
 ## November 2026 - QA fixes
 
 - 7.1.10 tests /etc/security/opasswd and opasswd.old, each skipped with a reason when absent

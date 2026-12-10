@@ -5,10 +5,10 @@
 command:
   auditd_16_config:
     title: 6.2.3.15 | Ensure events that modify /etc/nsswitch.conf file are collected | Config
-    exec: grep identity /etc/audit/rules.d/*.rules
+    exec: grep -h identity /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/nsswitch.conf -p wa -k identity'
+    - '/^\s*-w /etc/nsswitch\.conf -p wa -k identity\s*$/'
     meta:
       server: 2
       workstation: 2

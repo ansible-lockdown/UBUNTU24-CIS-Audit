@@ -5,11 +5,11 @@
 command:
   auditd_8_config:
     title: 6.2.3.8 | Ensure events that modify /etc/network and /etc/networks are collected | Config
-    exec: grep system-locale /etc/audit/rules.d/*.rules
+    exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/network -p wa -k system-locale'
-    - '-w /etc/networks -p wa -k system-locale'
+    - '/^\s*-w /etc/network -p wa -k system-locale\s*$/'
+    - '/^\s*-w /etc/networks -p wa -k system-locale\s*$/'
     meta:
       server: 2
       workstation: 2

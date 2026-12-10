@@ -5,11 +5,11 @@
 command:
   auditd_7_config:
     title: 6.2.3.7 | Ensure events that modify /etc/hosts and /etc/hostname are collected | Config
-    exec: grep system-locale /etc/audit/rules.d/*.rules
+    exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/hosts -p wa -k system-locale'
-    - '-w /etc/hostname -p wa -k system-locale'
+    - '/^\s*-w /etc/hosts -p wa -k system-locale\s*$/'
+    - '/^\s*-w /etc/hostname -p wa -k system-locale\s*$/'
     meta:
       server: 2
       workstation: 2

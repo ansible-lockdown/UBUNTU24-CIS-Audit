@@ -5,10 +5,10 @@
 command:
   auditd_12_config:
     title: 6.2.3.11 | Ensure events that modify /etc/group information are collected | Config
-    exec: grep identity /etc/audit/rules.d/*.rules
+    exec: grep -h identity /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/group -p wa -k identity'
+    - '/^\s*-w /etc/group -p wa -k identity\s*$/'
     meta:
       server: 2
       workstation: 2
