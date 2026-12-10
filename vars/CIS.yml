@@ -28,6 +28,9 @@ ubtu24cis_tmp_svc: false
 #  to enable rules that may have IO impact on a system e.g. full filesystem scans or CPU heavy
 run_heavy_tests: true
 
+# UID_MIN for the audit rule auid tests; the role bridges the discovered value
+min_int_uid: 1000
+
 #  True is BIOS based system else set to false
 ubtu24cis_legacy_boot: true
 

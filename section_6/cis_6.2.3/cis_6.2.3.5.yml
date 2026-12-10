@@ -5,11 +5,11 @@
 command:
   auditd_5_config:
     title: 6.2.3.5 | Ensure events that modify sethostname and setdomainname are collected | Config
-    exec: grep system-locale /etc/audit/rules.d/*.rules
+    exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale'
-    - '-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale'
+    - '/^\s*-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale\s*$/'
+    - '/^\s*-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale\s*$/'
     meta:
       server: 2
       workstation: 2
