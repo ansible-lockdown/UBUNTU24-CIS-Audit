@@ -5,10 +5,10 @@
 command:
   auditd_13_config:
     title: 6.2.3.12 | Ensure events that modify /etc/passwd information are collected | Config
-    exec: grep identity /etc/audit/rules.d/*.rules
+    exec: grep -h identity /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/passwd -p wa -k identity'
+    - '/^\s*-w /etc/passwd -p wa -k identity\s*$/'
     meta:
       server: 2
       workstation: 2

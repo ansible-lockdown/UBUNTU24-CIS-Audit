@@ -5,11 +5,11 @@
 command:
   auditd_6_config:
     title: 6.2.3.6 | Ensure events that modify /etc/issue and /etc/issue.net are collected | Config
-    exec: grep system-locale /etc/audit/rules.d/*.rules
+    exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/issue -p wa -k system-locale'
-    - '-w /etc/issue.net -p wa -k system-locale'
+    - '/^\s*-w /etc/issue -p wa -k system-locale\s*$/'
+    - '/^\s*-w /etc/issue\.net -p wa -k system-locale\s*$/'
     meta:
       server: 2
       workstation: 2

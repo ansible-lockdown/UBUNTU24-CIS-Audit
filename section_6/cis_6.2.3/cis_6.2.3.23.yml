@@ -5,11 +5,11 @@ command:
   {{ if .Vars.ubtu24cis_rule_6_2_3_23 }}
   auditd_MAC_cnf:
     title: 6.2.3.23 | Ensure events that modify the system's Mandatory Access Controls are collected | Config
-    exec: grep MAC-policy /etc/audit/rules.d/*.rules
+    exec: grep -h MAC-policy /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/apparmor/ -p wa -k MAC-policy'
-    - '-w /etc/apparmor.d/ -p wa -k MAC-policy'
+    - '/^\s*-w /etc/apparmor/ -p wa -k MAC-policy\s*$/'
+    - '/^\s*-w /etc/apparmor\.d/ -p wa -k MAC-policy\s*$/'
     skip: {{ if .Vars.ubtu24cis_apparmor_disable }}true{{ else }}false{{ end }}
     skip-reason: ubtu24cis_apparmor_disable is true
     meta:

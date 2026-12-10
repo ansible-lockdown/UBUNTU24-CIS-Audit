@@ -5,11 +5,11 @@
 command:
   auditd_14_config:
     title: 6.2.3.13 | Ensure events that modify /etc/shadow and /etc/gshadow are collected | Config
-    exec: grep identity /etc/audit/rules.d/*.rules
+    exec: grep -h identity /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /etc/gshadow -p wa -k identity'
-    - '-w /etc/shadow -p wa -k identity'
+    - '/^\s*-w /etc/gshadow -p wa -k identity\s*$/'
+    - '/^\s*-w /etc/shadow -p wa -k identity\s*$/'
     meta:
       server: 2
       workstation: 2
