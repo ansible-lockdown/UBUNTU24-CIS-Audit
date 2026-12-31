@@ -5,7 +5,8 @@
 kernel-param:
   kernel.kptr_restrict:
     title: 1.5.8 | Ensure kernel.kptr_restrict is configured | sysctl_live
-    value: '1'
+    value:
+      match-regexp: '^[12]$'
     meta:
       server: 1
       workstation: 1

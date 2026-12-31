@@ -21,7 +21,7 @@ file:
     path: /etc/group
     exists: true
     contents:
-    - '/^{{ .Vars.ubtu24cis_sugroup }}:[^:]*:[0-9]+:$/'
+    - '/^{{ .Vars.ubtu24cis_sugroup }}:[^:]*:[0-9]+:{{ range $i, $m := index .Vars "ubtu24cis_sugroup_members" }}{{ if $i }},{{ end }}{{ $m | toString | regexQuoteMeta }}{{ end }}$/'
     meta:
       server: 1
       workstation: 1

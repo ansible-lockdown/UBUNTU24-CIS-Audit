@@ -8,7 +8,7 @@ file:
     path: /etc/sudoers
     exists: true
     contents:
-    - '/^Defaults.*\suse_pty/'
+    - '/(?i)^\s*Defaults\s+([^#]+,\s*)?use_pty\b/'
     meta:
       server: 1
       workstation: 1

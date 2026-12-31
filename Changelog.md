@@ -8,13 +8,37 @@
 - 1.1.2.x: fstab option patterns anchored to active lines
 - 1.1.2.1.2 - 1.1.2.1.4: skipped with a reason when /tmp is not mounted
 - 1.3.1.2: apparmor=0 absent only
+- 1.5.3, 1.5.8: running value passes at the configured value or stricter
 - 1.7.6: XDMCP check scoped to the xdmcp block
+- 2.4.1.9, 2.4.2.1: cron.deny and at.deny permissions tested
+- 2.4.2.1: skipped with a reason when at is not installed
+- 3.1.1: every grub.cfg entry checked
+- 3.1.2: wireless interface passes once its driver is blacklisted and unloaded
+- 5.1.4: skipped with a reason when no access list is set, patterns anchored
+- 5.2.2: use_pty found inside an option list
+- 5.2.4: continuation lines joined
+- 5.2.7: su group members compared with ubtu24cis_sugroup_members
+- 5.3.3.2.3: any compliant class or credit setting accepted
+- 5.4.1.1-3: benchmark ranges, not the role value
+- 5.4.1.5: INACTIVE 0 accepted
+- 5.4.1.6: accounts with a password hash only
+- 5.4.2.5: root PATH directory owner and mode checked
+- 5.4.3.2: timeout value, readonly and export checked per file
 - 5.4.3.1: commented nologin line ignored
+- 6.1.2.6: spaced receive settings found
+- 6.2.2.1: max_log_file accepts any value above 0
+- 6.2.3.3: sudo log path from the role setting
+- 6.2.4.2-6.2.4.4: fail when auditd.conf sets no log directory
 - 6.2.1.3, 6.2.1.4: every grub.cfg entry checked, backlog limit at least 8192
 - 6.2.1.3, 6.2.1.4: default grub patterns anchored to GRUB_CMDLINE_LINUX
 - 6.2.3.x: rules-file patterns anchored with grep -h
 - 6.2.3.x: auid reads min_int_uid
 - 7.2.9: interactive users from valid shells
+- 7.1.8: missing /etc/gshadow- accepted
+- 7.1.11, 7.1.12: benchmark mount filter, container storage skipped
+- 7.1.12: subuid and subgid ranges skipped
+- unused legacy_boot removed
+- vars/CIS.yml: generated from the role defaults, sshd access lists empty by default
 - 7.2.10: dot files checked in every interactive home, skipped with a reason unless disruption_high
 - 7.2.9, 7.2.10: shared and nested home directories checked once
 - vars/CIS.yml: min_int_uid

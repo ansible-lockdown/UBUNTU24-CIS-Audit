@@ -10,14 +10,13 @@ command:
     depends-on:
     - package:rsyslog
     {{ end }}
-    exec: grep -Psi -- '^\h*module\(load=\"?imtcp\"?\)|^\h*\$ModLoad\h+imtcp\b' /etc/rsyslog.conf /etc/rsyslog.d/*.conf
-    exit-status:
-      or:
-      - 0
-      - 1
-      - 2
+    exec: |
+      grep -PHsi -- '^\h*(module\(\h*load\h*=\h*"?imtcp\b|\$ModLoad\h+imtcp\b)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | sed 's/^/FAIL: /'
+      echo "scan_done"
+    exit-status: 0
     stdout:
-    - '!/.*/'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     skip: {{ if .Vars.ubtu24cis_system_is_log_server }}true{{ else }}false{{ end }}
     skip-reason: ubtu24cis_system_is_log_server is true, this host receives remote logs
     meta:
@@ -36,14 +35,13 @@ command:
     depends-on:
     - package:rsyslog
     {{ end }}
-    exec: grep -Psi -- '^\h*input\(type=\"?imtcp\"?\b|^\h*\$InputTCPServerRun\b' /etc/rsyslog.conf /etc/rsyslog.d/*.conf
-    exit-status:
-      or:
-      - 0
-      - 1
-      - 2
+    exec: |
+      grep -PHsi -- '^\h*(input\(\h*type\h*=\h*"?imtcp\b|\$InputTCPServerRun\b)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | sed 's/^/FAIL: /'
+      echo "scan_done"
+    exit-status: 0
     stdout:
-    - '!/.*/'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     skip: {{ if .Vars.ubtu24cis_system_is_log_server }}true{{ else }}false{{ end }}
     skip-reason: ubtu24cis_system_is_log_server is true, this host receives remote logs
     meta:
