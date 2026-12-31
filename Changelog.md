@@ -38,6 +38,7 @@
 - 7.1.11, 7.1.12: benchmark mount filter, container storage skipped
 - 7.1.12: subuid and subgid ranges skipped
 - unused legacy_boot removed
+- vars/CIS.yml: generated from the role defaults, sshd access lists empty by default
 - 7.2.10: dot files checked in every interactive home, skipped with a reason unless disruption_high
 - 7.2.9, 7.2.10: shared and nested home directories checked once
 - vars/CIS.yml: min_int_uid

@@ -686,10 +686,10 @@ ubtu24cis_system_is_log_server: false
 ### Section 5
 # Note the following to understand precedence and layout
 
-ubtu24cis_sshd_allow_users: 'AllowUsers'
-ubtu24cis_sshd_allow_groups: 'AllowGroups'
-ubtu24cis_sshd_deny_users: 'DenyUsers'
-ubtu24cis_sshd_deny_groups: 'DenyGroups'
+ubtu24cis_sshd_allow_users: ''
+ubtu24cis_sshd_allow_groups: ''
+ubtu24cis_sshd_deny_users: ''
+ubtu24cis_sshd_deny_groups: ''
 
 ubtu24cis_sshd_cis_conf: /etc/ssh/sshd_config.d/00-cis-sshd.conf
 ubtu24cis_sshd_banner_file: /etc/issue.net
@@ -715,8 +715,8 @@ ubtu24cis_sudoers_exclude_nopasswd_list:
 
 # set sugroup if differs from wheel
 ubtu24cis_sugroup: nosugroup
-# members allowed in that group, comma separated
-ubtu24cis_sugroup_members: ""
+# members allowed in that group
+ubtu24cis_sugroup_members: []
 
 # sudo log file, 5.2.3 and 6.2.3.3
 ubtu24cis_varlog_location: "/var/log/sudo.log"
