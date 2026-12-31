@@ -17,6 +17,7 @@
 - 5.1.4: skipped with a reason when no access list is set, patterns anchored
 - 5.2.2: use_pty found inside an option list
 - 5.2.4: continuation lines joined
+- 5.2.7: su group members compared with ubtu24cis_sugroup_members
 - 5.3.3.2.3: any compliant class or credit setting accepted
 - 5.4.1.1-3: benchmark ranges, not the role value
 - 5.4.1.5: INACTIVE 0 accepted

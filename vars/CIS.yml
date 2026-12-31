@@ -715,6 +715,8 @@ ubtu24cis_sudoers_exclude_nopasswd_list:
 
 # set sugroup if differs from wheel
 ubtu24cis_sugroup: nosugroup
+# members allowed in that group, comma separated
+ubtu24cis_sugroup_members: ""
 
 # sudo log file, 5.2.3 and 6.2.3.3
 ubtu24cis_varlog_location: "/var/log/sudo.log"
