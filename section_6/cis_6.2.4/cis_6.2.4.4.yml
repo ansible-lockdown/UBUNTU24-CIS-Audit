@@ -2,7 +2,6 @@
 
 {{ if .Vars.ubtu24cis_level_2 }}
   {{ if .Vars.ubtu24cis_rule_6_2_4_4 }}
-{{- if $logdir := or (and (glob "/etc/audit/auditd.conf") (readFile "/etc/audit/auditd.conf" | findStringSubmatch `(?m)^\s*log_file\s*=\s*(?P<dir>\S*)/[^/\s]*\s*$` | get "dir")) "/var/log/audit" }}
 file:
   audit_logfile_group_setting:
     title: 6.2.4.4 | Ensure audit log files group owner is configured | log_group setting
@@ -20,10 +19,18 @@ file:
 command:
   audit_logfile_group:
     title: 6.2.4.4 | Ensure audit log files group owner is configured | file group
-    exec: find -L "{{ $logdir }}" -maxdepth 1 -type f ! -group root ! -group adm
+    exec: |
+      l_log=$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2}' /etc/audit/auditd.conf 2>/dev/null | tail -n 1)
+      if [ -d "$(dirname "${l_log:-/nonexistent/file}")" ]; then
+        find "$(dirname "$l_log")" -maxdepth 1 -type f ! -group root ! -group adm -printf 'FAIL: %p is group %g\n'
+      else
+        echo "FAIL: no log directory set in /etc/audit/auditd.conf"
+      fi
+      echo "scan_done"
     exit-status: 0
     stdout:
-    - '!/./'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 2
       workstation: 2
@@ -31,6 +38,5 @@ command:
       - 6.2.4.4
       NIST800-53R5:
       - AU-3
-{{- end }}
   {{ end }}
 {{ end }}

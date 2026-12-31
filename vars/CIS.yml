@@ -31,9 +31,6 @@ run_heavy_tests: true
 # UID_MIN for the audit rule auid tests; the role bridges the discovered value
 min_int_uid: 1000
 
-#  True is BIOS based system else set to false
-ubtu24cis_legacy_boot: true
-
 ##
 ## Rule-specific switches
 ##
@@ -711,7 +708,7 @@ ubtu24cis_disruption_high: true
 ubtu24cis_system_users_shell: []
 ubtu24cis_playbook_user: ''
 
-## 5.2.4 users the role leaves with NOPASSWD in sudoers
+## 5.2.4 users or groups (%group) the role leaves with NOPASSWD in sudoers
 ubtu24cis_sudoers_exclude_nopasswd_list:
   - ec2-user
   - vagrant
@@ -719,8 +716,11 @@ ubtu24cis_sudoers_exclude_nopasswd_list:
 # set sugroup if differs from wheel
 ubtu24cis_sugroup: nosugroup
 
-# var log location variable
+# sudo log file, 5.2.3 and 6.2.3.3
 ubtu24cis_varlog_location: "/var/log/sudo.log"
+
+# 5.4.3.2 file the role writes TMOUT to
+ubtu24cis_shell_session_file: /etc/profile.d/tmout.sh
 
 # Section 6
 ubtu24cis_config_aide: true
@@ -734,3 +734,7 @@ ubtu24cis_remote_log_protocol: tcp
 # 6.1.2
 # aide setup via - cron, timer
 ubtu24cis_aide_scan: timer
+
+### Section 7
+# 7.1.12 paths left out of the unowned file search
+ubtu24cis_exclude_unowned_search_path: '\( ! -path "/run/user/*" -a ! -path "/proc/*" -a ! -path "*/containerd/*" -a ! -path "*/kubelet/pods/*" -a ! -path "*/kubelet/plugins/*" -a ! -path "/sys/fs/cgroup/memory/*" -a ! -path "/var/*/private/*" -a ! -path "/snap/*" \)'

@@ -2,11 +2,25 @@
 
 {{ if and (eq .Vars.system_type "Server") .Vars.ubtu24cis_level_1 }}
   {{ if .Vars.ubtu24cis_rule_3_1_2 }}
-matching:
+command:
   wireless_disabled:
     title: 3.1.2 | Ensure wireless interfaces are not available
-    content: {{ len (glob "/sys/class/net/*/wireless") }}
-    matches: 0
+    exit-status: 0
+    exec: |
+      l_fail=""
+      for l_w in /sys/class/net/*/wireless; do
+        [ -d "$l_w" ] || continue
+        l_link="${l_w%/wireless}/device/driver/module"
+        [ -e "$l_link" ] || continue
+        l_mname="$(basename "$(readlink -f "$l_link")")"
+        modprobe -n -v "$l_mname" 2>/dev/null | grep -Eq '^[[:space:]]*install /bin/(true|false)' || l_fail="$l_fail $l_mname:loadable"
+        lsmod | grep -q "^$l_mname[[:space:]]" && l_fail="$l_fail $l_mname:loaded"
+        modprobe --showconfig 2>/dev/null | grep -Eq "^[[:space:]]*blacklist[[:space:]]+$l_mname([[:space:]]|$)" || l_fail="$l_fail $l_mname:not_deny_listed"
+      done
+      if [ -n "$l_fail" ]; then echo "FAIL:$l_fail"; else echo OK; fi
+    stdout:
+    - '/^OK$/'
+    - '!/^FAIL/'
     meta:
       server: 1
       workstation: NA

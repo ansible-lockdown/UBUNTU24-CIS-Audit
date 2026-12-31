@@ -5,20 +5,22 @@
 file:
   sshd_access_limited:
     title: 5.1.4 | Ensure sshd access is configured
+    skip: {{ not (or .Vars.ubtu24cis_sshd_allow_users .Vars.ubtu24cis_sshd_allow_groups .Vars.ubtu24cis_sshd_deny_users .Vars.ubtu24cis_sshd_deny_groups) }}
+    skip-reason: none of the ubtu24cis_sshd_allow and ubtu24cis_sshd_deny lists are set, sshd access is not managed
     path: {{ .Vars.ubtu24cis_sshd_cis_conf }}
     exists: true
     contents:
     {{ if .Vars.ubtu24cis_sshd_allow_users }}
-    - {{ .Vars.ubtu24cis_sshd_allow_users }}
+    - '/(?i)^\s*{{ .Vars.ubtu24cis_sshd_allow_users | toString | trim | regexQuoteMeta | replace "'" "''" }}(\s|$)/'
     {{ end }}
     {{ if .Vars.ubtu24cis_sshd_allow_groups }}
-    - {{ .Vars.ubtu24cis_sshd_allow_groups }}
+    - '/(?i)^\s*{{ .Vars.ubtu24cis_sshd_allow_groups | toString | trim | regexQuoteMeta | replace "'" "''" }}(\s|$)/'
     {{ end }}
     {{ if .Vars.ubtu24cis_sshd_deny_users }}
-    - {{ .Vars.ubtu24cis_sshd_deny_users }}
+    - '/(?i)^\s*{{ .Vars.ubtu24cis_sshd_deny_users | toString | trim | regexQuoteMeta | replace "'" "''" }}(\s|$)/'
     {{ end }}
     {{ if .Vars.ubtu24cis_sshd_deny_groups }}
-    - {{ .Vars.ubtu24cis_sshd_deny_groups }}
+    - '/(?i)^\s*{{ .Vars.ubtu24cis_sshd_deny_groups | toString | trim | regexQuoteMeta | replace "'" "''" }}(\s|$)/'
     {{ end }}
     meta:
       server: 1
